@@ -1,4 +1,3 @@
-# coding=utf-8
 """Resources test.
 
 .. note:: This program is free software; you can redistribute it and/or modify
@@ -8,14 +7,13 @@
 
 """
 
-__author__ = 'A'
-__date__ = '2026-09-03'
-__copyright__ = 'Copyright 2026, A'
+__author__ = "A"
+__date__ = "2026-09-03"
+__copyright__ = "Copyright 2026, A"
 
 import unittest
 
 from qgis.PyQt.QtGui import QIcon
-
 
 
 class ClipReprojectDialogTest(unittest.TestCase):
@@ -23,22 +21,18 @@ class ClipReprojectDialogTest(unittest.TestCase):
 
     def setUp(self):
         """Runs before each test."""
-        pass
 
     def tearDown(self):
         """Runs after each test."""
-        pass
 
     def test_icon_png(self):
         """Test we can click OK."""
-        path = ':/plugins/ClipReproject/icon.png'
+        path = ":/plugins/ClipReproject/icon.png"
         icon = QIcon(path)
         self.assertFalse(icon.isNull())
+
 
 if __name__ == "__main__":
     suite = unittest.makeSuite(ClipReprojectDialogTest)
     runner = unittest.TextTestRunner(verbosity=2)
     runner.run(suite)
-
-
-

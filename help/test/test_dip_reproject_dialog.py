@@ -1,4 +1,3 @@
-# coding=utf-8
 """Dialog test.
 
 .. note:: This program is free software; you can redistribute it and/or modify
@@ -8,18 +7,18 @@
 
 """
 
-__author__ = 'A'
-__date__ = '2026-09-03'
-__copyright__ = 'Copyright 2026, A'
+__author__ = "A"
+__date__ = "2026-09-03"
+__copyright__ = "Copyright 2026, A"
 
 import unittest
 
 from qgis.core import Qgis
-from qgis.PyQt.QtWidgets import QDialogButtonBox, QDialog
+from qgis.PyQt.QtWidgets import QDialog, QDialogButtonBox
+from utilities import get_qgis_app
 
 from dip_reproject_dialog import ClipReprojectDialog
 
-from utilities import get_qgis_app
 QGIS_APP = get_qgis_app()
 
 if Qgis.QGIS_VERSION_INT >= 40000:
@@ -59,8 +58,8 @@ class ClipReprojectDialogTest(unittest.TestCase):
         result = self.dialog.result()
         self.assertEqual(result, REJECTED)
 
+
 if __name__ == "__main__":
     suite = unittest.makeSuite(ClipReprojectDialogTest)
     runner = unittest.TextTestRunner(verbosity=2)
     runner.run(suite)
-

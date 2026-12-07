@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 /***************************************************************************
  ClipReproject
@@ -21,37 +20,28 @@
  *                                                                         *
  ***************************************************************************/
 """
-from qgis.PyQt.QtCore import QLocale, QTranslator, QCoreApplication
-from qgis.core import QgsSettings
+
+import os
+import os.path
+
+from qgis.core import (
+    QgsSettings,
+)
+from qgis.PyQt.QtCore import QCoreApplication, QLocale, QTranslator
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 
 # Import the code for the dialog
 from .dip_reproject_dialog import ClipReprojectDialog
-import os.path
-import os
-import glob
-from qgis.core import (
-    QgsMessageLog,
-    QgsVectorLayer,
-    QgsProcessingFeatureSourceDefinition,
-    QgsProject,
-    QgsProcessingException,
-    QgsCoordinateReferenceSystem,
-    Qgis,
-    QgsApplication
-)
-from qgis import processing
-from processing.core.Processing import Processing
-from qgis.analysis import QgsNativeAlgorithms
+
 # ============================================================
 
 
 class ClipReproject:
     """QGIS Plugin Implementation."""
 
-    def __init__(self, iface):
-        ...
+    def __init__(self, iface): ...
+
 
 class ClipReproject:
     """QGIS Plugin Implementation."""
@@ -69,11 +59,8 @@ class ClipReproject:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QgsSettings().value('locale/userLocale', QLocale().name())[0:2]
-        locale_path = os.path.join(
-            self.plugin_dir,
-            'i18n',
-            '{}.qm'.format(locale))
+        locale = QgsSettings().value("locale/userLocale", QLocale().name())[0:2]
+        locale_path = os.path.join(self.plugin_dir, "i18n", f"{locale}.qm")
 
         if os.path.exists(locale_path):
             self.translator = QTranslator()
@@ -82,7 +69,7 @@ class ClipReproject:
 
         # Declare instance attributes
         self.actions = []
-        self.menu = self.tr(u'&Clip Reproject')
+        self.menu = self.tr("&Clip Reproject")
 
         # Check if plugin was started the first time in current QGIS session
         # Must be set in initGui() to survive plugin reloads
@@ -101,8 +88,7 @@ class ClipReproject:
         :rtype: QString
         """
         # noinspection PyTypeChecker,PyArgumentList,PyCallByClass
-        return QCoreApplication.translate('ClipReproject', message)
-
+        return QCoreApplication.translate("ClipReproject", message)
 
     def add_action(
         self,
@@ -114,7 +100,8 @@ class ClipReproject:
         add_to_toolbar=True,
         status_tip=None,
         whats_this=None,
-        parent=None):
+        parent=None,
+    ):
         """Add a toolbar icon to the toolbar.
 
         :param icon_path: Path to the icon for this action. Can be a resource
@@ -170,9 +157,7 @@ class ClipReproject:
             self.iface.addToolBarIcon(action)
 
         if add_to_menu:
-            self.iface.addPluginToMenu(
-                self.menu,
-                action)
+            self.iface.addPluginToMenu(self.menu, action)
 
         self.actions.append(action)
 
@@ -181,25 +166,22 @@ class ClipReproject:
     def initGui(self):
         """Create the menu entries and toolbar icons inside the QGIS GUI."""
 
-        icon_path = os.path.join(os.path.dirname(__file__), 'icon.png')
+        icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
         self.add_action(
             icon_path,
-            text=self.tr(u'Clip Reproject'),
+            text=self.tr("Clip Reproject"),
             callback=self.run,
-            parent=self.iface.mainWindow())
+            parent=self.iface.mainWindow(),
+        )
 
         # will be set False in run()
         self.first_start = True
 
-
     def unload(self):
         """Removes the plugin menu item and icon from QGIS GUI."""
         for action in self.actions:
-            self.iface.removePluginMenu(
-                self.tr(u'&Clip Reproject'),
-                action)
+            self.iface.removePluginMenu(self.tr("&Clip Reproject"), action)
             self.iface.removeToolBarIcon(action)
-
 
     def run(self):
         """Run method that performs all the real work"""
