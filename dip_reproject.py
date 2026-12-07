@@ -33,6 +33,7 @@ from qgis.PyQt.QtWidgets import QAction
 
 # Import the code for the dialog
 from .dip_reproject_dialog import ClipReprojectDialog
+from .processor import Processor
 
 # ============================================================
 
@@ -184,21 +185,34 @@ class ClipReproject:
             self.iface.removeToolBarIcon(action)
 
     def run(self):
+            def run(self):
         """Run method that performs all the real work"""
 
-        # Create the dialog with elements (after translation) and keep reference
-        # Only create GUI ONCE in callback, so that it will only load when the plugin is started
+        # Создаем диалог один раз при первом запуске
         if self.first_start == True:
             self.first_start = False
             self.dlg = ClipReprojectDialog()
 
-        # show the dialog
+        # Показываем диалог и ждем нажатия OK
         self.dlg.show()
-        # Run the dialog event loop
         result = self.dlg.exec_()
-        # See if OK was pressed
+        
+        # Если пользователь нажал OK
         if result:
-            # Do something useful here - delete the line containing pass and
-            # substitute with your code.
-            pass
+            # Собираем параметры с формы в словарь
+            params = {
+                'input_layer': self.dlg.input_layer.text(),      # <-- Проверь имена своих виджетов!
+                'admin_layer': self.dlg.admin_layer.text(),      # <-- Проверь имена своих виджетов!
+                'attribute': self.dlg.attribute_field.currentText(), # <-- Проверь имена своих виджетов!
+                'value': self.dlg.value_field.text()             # <-- Проверь имена своих виджетов!
+            }
+            
+            try:
+                # Передаем управление процессору (логика теперь там!)
+                Processor.process(params)
+                from qgis.PyQt.QtWidgets import QMessageBox
+                QMessageBox.information(None, "Успех", "Обработка завершена!")
+            except Exception as e:
+                from qgis.PyQt.QtWidgets import QMessageBox
+                QMessageBox.critical(None, "Ошибка", str(e))
 
