@@ -1,9 +1,7 @@
-[tool.ruff]
-line-length = 100
-target-version = "py312"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
 
-[tool.ruff.lint]
-select = ["E", "F", "W", "I", "B"]
-
-[tool.ruff.format]
-quote-style = "double"
+[tool.coverage.run]
+source = ["dip_reproject"]
+omit = ["*/resources.py", "*/__init__.py"]
